@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Compact Tasks — Responsive To‑Do App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Compact Tasks</h1>
+        <p class="tagline">A small responsive to‑do app demonstrating CSS Grid, Flexbox, responsive design and DOM
+            manipulation.</p>
+    </header>
+
+    <main class="container">
+        <section class="card new-task">
+            <h2>Add a task</h2>
+            <form id="task-form" novalidate>
+                <div class="form-row">
+                    <label for="title">Title</label>
+                    <input id="title" name="title" type="text" required minlength="3"
+                        placeholder="e.g. Buy groceries" />
+                </div>
+
+
+                <div class="form-row">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="due">Due date</label>
+                    <input id="due" name="due" type="date" />
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="add-btn">Add task</button>
+                    <button type="button" id="clear-btn" class="ghost">Clear</button>
+                </div>
+
+                <p id="form-error" class="error" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="card tasks" id="tasks-section">
+            <h2>Your tasks</h2>
+            <div class="controls">
+                <input id="search" placeholder="Search tasks..." />
+                <div class="filters">
+                    <label><input type="checkbox" id="show-completed" /> Show completed</label>
+                    <label>Sort:
+                        <select id="sort">
+                            <option value="created">Created</option>
+                            <option value="priority">Priority</option>
+                            <option value="due">Due date</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+            <div id="empty" class="empty">No tasks yet. Add one from the left.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>Made for a front-end assignment. PDF spec: <a
+                href="/mnt/data/assignment_01.pdf">assignment_01.pdf</a></small>
+    </footer>
+    <img src="image.jpg" alt="Photo from images/ folder">
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
